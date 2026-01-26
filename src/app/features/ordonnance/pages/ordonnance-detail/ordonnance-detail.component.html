@@ -1,0 +1,89 @@
+<div class="ordonnance-container">
+  <h1>Résumé de la Consultation - Dr. Moreau</h1>
+
+  <div class="consultation-grid">
+    <!-- Left Panel: Consultation Report -->
+    <div class="consultation-panel glass">
+      <h2>Compte-rendu</h2>
+      <div class="consultation-info">
+        <div class="info-row">
+          <span class="label">Date:</span>
+          <span class="value">25 Janvier 2026 - 14:30</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Médecin:</span>
+          <span class="value">Dr. Moreau - Cardiologue</span>
+        </div>
+      </div>
+
+      <h3>Diagnostic</h3>
+      <p class="report-text">
+        Lors de cette consultation, le patient présente une légère hypertension artérielle. 
+        Les examens cardiologiques révèlent une fonction cardiaque normale avec un rythme régulier. 
+        Une échographie cardiaque a été effectuée et ne montre aucune anomalie majeure.
+      </p>
+
+      <h3>Recommandations</h3>
+      <ul class="recommendations">
+        <li>Maintenir une activité physique régulière (30 min par jour)</li>
+        <li>Réduire la consommation de sel</li>
+        <li>Contrôler le stress et maintenir un sommeil adéquat</li>
+        <li>Éviter l'alcool et le tabac</li>
+        <li>Suivi mensuel recommandé</li>
+      </ul>
+    </div>
+
+    <!-- Right Panel: Prescription -->
+    <div class="prescription-panel glass">
+      <h2>Ordonnance Médicale</h2>
+
+      <div class="prescription-header">
+        <div>
+          <h3>Dr. Moreau</h3>
+          <p>Cardiologue</p>
+          <p>Licence: 12345-CARD</p>
+        </div>
+        <div class="doctor-signature">
+          <span>Signature</span>
+          <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=100&h=40&fit=crop" alt="Signature">
+        </div>
+      </div>
+
+      <div class="prescription-content">
+        <h3>Médicaments Prescrits</h3>
+        
+        <div class="medicine-item">
+          <div class="medicine-name">Amlodipine</div>
+          <div class="medicine-details">5 mg, Comprimé</div>
+          <div class="medicine-dosage">1 comprimé par jour, le soir</div>
+          <div class="medicine-duration">30 jours (1 mois)</div>
+        </div>
+
+        <div class="medicine-item">
+          <div class="medicine-name">Lisinopril</div>
+          <div class="medicine-details">10 mg, Comprimé</div>
+          <div class="medicine-dosage">1 comprimé par jour, le matin</div>
+          <div class="medicine-duration">30 jours (1 mois)</div>
+        </div>
+
+        <div class="medicine-item">
+          <div class="medicine-name">Atorvastatine</div>
+          <div class="medicine-details">20 mg, Comprimé</div>
+          <div class="medicine-dosage">1 comprimé par jour, le soir</div>
+          <div class="medicine-duration">60 jours (2 mois)</div>
+        </div>
+      </div>
+
+      <div class="prescription-footer">
+        <p><strong>Date:</strong> 25 Janvier 2026</p>
+        <p><strong>Validité:</strong> 1 an</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button class="btn btn-primary" (click)="downloadPDF()">📥 Télécharger en PDF</button>
+    <button class="btn btn-secondary" (click)="printOrdonnance()">🖨️ Imprimer</button>
+  </div>
+</div>

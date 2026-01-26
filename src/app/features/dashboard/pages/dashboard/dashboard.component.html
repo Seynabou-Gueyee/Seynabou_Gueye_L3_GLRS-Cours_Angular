@@ -1,0 +1,62 @@
+<div class="dashboard-container">
+  <h1 class="welcome-title">Bienvenue, Sophie</h1>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <div class="stat-card glass">
+      <div class="stat-icon">📋</div>
+      <div class="stat-content">
+        <h3>Demandes</h3>
+        <p class="stat-number">2</p>
+      </div>
+    </div>
+
+    <div class="stat-card glass">
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <h3>Confirmés</h3>
+        <p class="stat-number">1</p>
+      </div>
+    </div>
+
+    <div class="stat-card glass">
+      <div class="stat-icon">📅</div>
+      <div class="stat-content">
+        <h3>Passés</h3>
+        <p class="stat-number">12</p>
+      </div>
+    </div>
+
+    <div class="stat-card glass">
+      <div class="stat-icon">❌</div>
+      <div class="stat-content">
+        <h3>Annulés</h3>
+        <p class="stat-number">1</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Next Appointment -->
+    <div class="next-appointment glass">
+      <h2>Prochain RV</h2>
+      <div class="appointment-content">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Dr. Moreau" class="doctor-pic">
+        <div class="appointment-details">
+          <h3>Dr. Moreau</h3>
+          <p class="specialty">Cardiologue</p>
+          <p class="date-time">📅 25 Janv - 14:30</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" routerLink="/ordonnance">Détails & Ordonnance</button>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions glass">
+      <h2>Actions Rapides</h2>
+      <button class="btn btn-secondary" routerLink="/prendre-rdv">+ Nouvelle Demande</button>
+      <button class="btn btn-secondary" routerLink="/mes-demandes">📄 Dossier Médical</button>
+    </div>
+  </div>
+</div>

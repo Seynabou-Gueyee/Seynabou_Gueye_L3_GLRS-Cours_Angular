@@ -1,0 +1,297 @@
+.prendre-rdv-container {
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+h1 {
+  color: rgba(226, 232, 240, 0.95);
+  margin-bottom: 3rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* Progress Bar */
+.progress-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.progress-number {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.15);
+  border: 2.5px solid rgba(37, 99, 235, 0.4);
+  color: #2563eb;
+  font-weight: 700;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Poppins', sans-serif;
+}
+
+.progress-item.active .progress-number {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border-color: #2563eb;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+  transform: scale(1.1);
+}
+
+.progress-item.completed .progress-number {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #10b981;
+  color: white;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.6);
+  font-weight: 500;
+  transition: all 0.35s ease;
+}
+
+.progress-item.active .progress-label {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.progress-line {
+  position: absolute;
+  height: 2.5px;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  top: 24px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* Form Container */
+.form-container {
+  padding: 2.5rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+}
+
+.step h2 {
+  color: rgba(226, 232, 240, 0.95);
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Specialties Grid */
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.specialty-card {
+  padding: 1.75rem;
+  border: 2px solid rgba(37, 99, 235, 0.2);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.specialty-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(16, 185, 129, 0.1));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.specialty-card:hover {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+}
+
+.specialty-card:hover::before {
+  opacity: 1;
+}
+
+.specialty-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s ease;
+}
+
+.specialty-card:hover .specialty-icon {
+  transform: scale(1.15);
+}
+
+.specialty-card h3 {
+  margin: 0.5rem 0;
+  color: rgba(226, 232, 240, 0.95);
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.specialty-card p {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Doctors Grid */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.doctor-card {
+  padding: 1.75rem;
+  border: 2px solid rgba(37, 99, 235, 0.2);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.doctor-card:hover {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+}
+
+.doctor-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(37, 99, 235, 0.4);
+  margin: 0 auto 1rem;
+  object-fit: cover;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.doctor-card:hover .doctor-photo {
+  border-color: #2563eb;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+  transform: scale(1.08);
+}
+
+.doctor-card h3 {
+  margin: 0.5rem 0;
+  color: rgba(226, 232, 240, 0.95);
+  font-weight: 700;
+}
+
+.specialty {
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.rating {
+  color: #fbbf24;
+  font-weight: 700;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Date/Time Picker */
+.datetime-picker {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.date-input,
+.time-select {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.875rem;
+  border: 2px solid rgba(37, 99, 235, 0.2);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(226, 232, 240, 0.95);
+  font-weight: 500;
+  transition: all 0.35s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.date-input::placeholder,
+.time-select::placeholder {
+  color: rgba(226, 232, 240, 0.4);
+}
+
+.date-input:focus,
+.time-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .specialties-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .datetime-picker {
+    flex-direction: column;
+  }
+
+  .button-group {
+    flex-direction: column-reverse;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .prendre-rdv-container {
+    padding: 2rem 1rem;
+  }
+}

@@ -1,0 +1,68 @@
+<div class="prendre-rdv-container">
+  <h1>Prendre un Rendez-vous</h1>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-item" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+      <span class="progress-number">1</span>
+      <span class="progress-label">Spécialité</span>
+    </div>
+    <div class="progress-line" [style.width]="currentStep > 1 ? '100%' : '0'"></div>
+    <div class="progress-item" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+      <span class="progress-number">2</span>
+      <span class="progress-label">Médecin</span>
+    </div>
+    <div class="progress-line" [style.width]="currentStep > 2 ? '100%' : '0'"></div>
+    <div class="progress-item" [class.active]="currentStep === 3">
+      <span class="progress-number">3</span>
+      <span class="progress-label">Date & Heure</span>
+    </div>
+  </div>
+
+  <!-- Form Container -->
+  <div class="form-container glass">
+    <!-- Step 1: Specialties -->
+    <div *ngIf="currentStep === 1" class="step">
+      <h2>Sélectionnez une Spécialité</h2>
+      <div class="specialties-grid">
+        <div *ngFor="let specialty of specialties" class="specialty-card" (click)="selectSpecialty(specialty)">
+          <div class="specialty-icon">{{ specialty.icon }}</div>
+          <h3>{{ specialty.name }}</h3>
+          <p>{{ specialty.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Doctors -->
+    <div *ngIf="currentStep === 2" class="step">
+      <h2>Choisissez un Médecin</h2>
+      <div class="doctors-grid">
+        <div *ngFor="let doctor of doctors" class="doctor-card" (click)="selectDoctor(doctor)">
+          <img [src]="doctor.photo" [alt]="doctor.name" class="doctor-photo">
+          <h3>Dr. {{ doctor.name }}</h3>
+          <p class="specialty">{{ doctor.specialty }}</p>
+          <p class="rating">⭐ {{ doctor.rating }}/5</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Date & Time -->
+    <div *ngIf="currentStep === 3" class="step">
+      <h2>Choisissez une Date et Heure</h2>
+      <div class="datetime-picker">
+        <input type="date" [(ngModel)]="selectedDate" class="date-input">
+        <select [(ngModel)]="selectedTime" class="time-select">
+          <option value="">Sélectionnez une heure</option>
+          <option *ngFor="let time of availableTimes" [value]="time">{{ time }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <button *ngIf="currentStep > 1" (click)="previousStep()" class="btn btn-secondary">← Précédent</button>
+      <button *ngIf="currentStep < 3" (click)="nextStep()" class="btn btn-primary">Suivant →</button>
+      <button *ngIf="currentStep === 3" (click)="submitForm()" class="btn btn-success">Confirmer</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,323 @@
+.ordonnance-container {
+  padding: 3rem 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+h1 {
+  color: rgba(226, 232, 240, 0.95);
+  margin-bottom: 3rem;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.consultation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+/* Panels */
+.consultation-panel,
+.prescription-panel {
+  padding: 2.5rem;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.consultation-panel::before,
+.prescription-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
+.consultation-panel h2,
+.prescription-panel h2 {
+  color: rgba(226, 232, 240, 0.95);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid rgba(37, 99, 235, 0.2);
+  padding-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+.consultation-panel h3,
+.prescription-panel h3 {
+  color: #2563eb;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+/* Consultation Info */
+.consultation-info {
+  background: rgba(37, 99, 235, 0.08);
+  padding: 1.25rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  border-left: 3px solid #2563eb;
+  position: relative;
+  z-index: 1;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+  transition: all 0.35s ease;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row:hover {
+  background: rgba(37, 99, 235, 0.1);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.label {
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 0.2px;
+}
+
+.value {
+  color: rgba(226, 232, 240, 0.85);
+  font-weight: 500;
+}
+
+/* Report Text */
+.report-text {
+  color: rgba(226, 232, 240, 0.8);
+  line-height: 1.8;
+  text-align: justify;
+  position: relative;
+  z-index: 1;
+}
+
+/* Recommendations */
+.recommendations {
+  list-style-position: inside;
+  padding-left: 0;
+  color: rgba(226, 232, 240, 0.8);
+  line-height: 1.9;
+  position: relative;
+  z-index: 1;
+}
+
+.recommendations li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+  transition: all 0.35s ease;
+}
+
+.recommendations li:hover {
+  color: #2563eb;
+  transform: translateX(5px);
+}
+
+.recommendations li::marker {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* Prescription Content */
+.prescription-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid rgba(37, 99, 235, 0.2);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.prescription-header h3 {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  color: rgba(226, 232, 240, 0.95);
+}
+
+.prescription-header p {
+  margin: 0.25rem 0;
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+}
+
+.doctor-signature {
+  text-align: center;
+}
+
+.doctor-signature span {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.6);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.doctor-signature img {
+  max-width: 80px;
+  border: 1.5px solid rgba(37, 99, 235, 0.3);
+  border-radius: 6px;
+  transition: all 0.35s ease;
+}
+
+.doctor-signature img:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Medicine Items */
+.prescription-content h3 {
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.medicine-item {
+  background: rgba(37, 99, 235, 0.08);
+  border-left: 4px solid #2563eb;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.medicine-item:hover {
+  background: rgba(37, 99, 235, 0.15);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.medicine-name {
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.95);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.medicine-details {
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+}
+
+.medicine-dosage {
+  color: #2563eb;
+  margin: 0.5rem 0 0.25rem 0;
+  font-weight: 700;
+}
+
+.medicine-duration {
+  color: rgba(226, 232, 240, 0.5);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Prescription Footer */
+.prescription-footer {
+  border-top: 1px solid rgba(37, 99, 235, 0.2);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.prescription-footer p {
+  margin: 0.25rem 0;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  border: 2px solid rgba(37, 99, 235, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: #2563eb;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .consultation-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .prescription-header {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .ordonnance-container {
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
