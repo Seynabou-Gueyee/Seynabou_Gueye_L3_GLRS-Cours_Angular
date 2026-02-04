@@ -1,0 +1,121 @@
+<div class="auth-container">
+  <div class="auth-card glass">
+    <div class="auth-header">
+      <h1>{{ isLoginMode ? 'Connexion' : 'Inscription' }}</h1>
+      <p>{{ isLoginMode ? 'Accédez à votre compte' : 'Créez un nouveau compte' }}</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Login Form -->
+    <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Votre email"
+          class="form-input"
+        />
+        <small *ngIf="loginForm.get('email')?.hasError('required')" class="error-text">
+          L'email est requis
+        </small>
+        <small *ngIf="loginForm.get('email')?.hasError('email')" class="error-text">
+          Email invalide
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Votre mot de passe"
+          class="form-input"
+        />
+        <small *ngIf="loginForm.get('password')?.hasError('required')" class="error-text">
+          Le mot de passe est requis
+        </small>
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.valid" class="btn btn-primary">
+        Se connecter
+      </button>
+    </form>
+
+    <!-- Signup Form -->
+    <form *ngIf="!isLoginMode" [formGroup]="signupForm" (ngSubmit)="onSignup()" class="auth-form">
+      <div class="form-group">
+        <label for="name">Nom complet</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Votre nom"
+          class="form-input"
+        />
+        <small *ngIf="signupForm.get('name')?.hasError('required')" class="error-text">
+          Le nom est requis
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input
+          id="signup-email"
+          type="email"
+          formControlName="email"
+          placeholder="Votre email"
+          class="form-input"
+        />
+        <small *ngIf="signupForm.get('email')?.hasError('required')" class="error-text">
+          L'email est requis
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-password">Mot de passe</label>
+        <input
+          id="signup-password"
+          type="password"
+          formControlName="password"
+          placeholder="Votre mot de passe"
+          class="form-input"
+        />
+        <small *ngIf="signupForm.get('password')?.hasError('required')" class="error-text">
+          Le mot de passe est requis
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirmer le mot de passe</label>
+        <input
+          id="confirm-password"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirmez le mot de passe"
+          class="form-input"
+        />
+      </div>
+
+      <button type="submit" [disabled]="!signupForm.valid" class="btn btn-primary">
+        S'inscrire
+      </button>
+    </form>
+
+    <!-- Toggle Mode -->
+    <div class="toggle-mode">
+      <p>
+        {{ isLoginMode ? 'Pas encore inscrit ?' : 'Vous avez déjà un compte ?' }}
+        <button type="button" (click)="toggleMode()" class="toggle-btn">
+          {{ isLoginMode ? 'S\'inscrire' : 'Se connecter' }}
+        </button>
+      </p>
+    </div>
+  </div>
+</div>
