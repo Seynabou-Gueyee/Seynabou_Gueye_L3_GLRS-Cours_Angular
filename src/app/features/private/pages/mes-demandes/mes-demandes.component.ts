@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DemandeService } from '../../services/demande.service';
 import { DemandeModel, DemandeFiltreModel, StatutDemandeEnum, SpecialiteEnum, DemandesPaginatedModel } from '../../../../shared/models';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-mes-demandes',
@@ -11,7 +13,7 @@ import { DemandeModel, DemandeFiltreModel, StatutDemandeEnum, SpecialiteEnum, De
   templateUrl: './mes-demandes.component.html',
   styleUrl: './mes-demandes.component.css'
 })
-export class MesDemandesComponent implements OnInit {
+export class MesDemandesComponent implements OnInit, OnDestroy {
   // Enums pour le template
   StatutDemandeEnum = StatutDemandeEnum;
   SpecialiteEnum = SpecialiteEnum;
@@ -35,20 +37,41 @@ export class MesDemandesComponent implements OnInit {
     }
   };
 
+  // Loading state
+  isLoading = false;
+
+  // Cleanup
+  private destroy$ = new Subject<void>();
+
   constructor(private demandeService: DemandeService) { }
 
   ngOnInit(): void {
     this.loadDemandes();
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   loadDemandes(): void {
+    this.isLoading = true;
     const filtre: DemandeFiltreModel = {
       statut: this.filterStatus ? (this.filterStatus as StatutDemandeEnum) : undefined,
       specialite: this.filterSpecialite ? (this.filterSpecialite as SpecialiteEnum) : undefined,
       page: this.currentPage,
       pageSize: this.pageSize
     };
-    this.demandesResult = this.demandeService.getDemandes(filtre);
+    
+    this.demandeService.getDemandes(filtre)
+      .then(response => {
+        this.demandesResult = response;
+        this.isLoading = false;
+      })
+      .catch(error => {
+        console.error('Erreur lors du chargement des demandes:', error);
+        this.isLoading = false;
+      });
   }
 
   applyFilters(): void {
@@ -91,5 +114,26 @@ export class MesDemandesComponent implements OnInit {
       pages.push(i);
     }
     return pages;
+  }
+
+  /**
+   * Vérifie si une page est active
+   */
+  isPageActive(page: number): boolean {
+    return page === this.demandesResult.pagination.page;
+  }
+
+  /**
+   * Vérifie si le bouton précédent est désactivé
+   */
+  isPreviousDisabled(): boolean {
+    return this.demandesResult.pagination.page === 1;
+  }
+
+  /**
+   * Vérifie si le bouton suivant est désactivé
+   */
+  isNextDisabled(): boolean {
+    return this.demandesResult.pagination.page === this.demandesResult.pagination.totalPages;
   }
 }

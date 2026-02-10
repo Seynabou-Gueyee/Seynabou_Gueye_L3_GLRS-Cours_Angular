@@ -63,9 +63,11 @@
               class="badge" 
               [ngClass]="getStatutBadgeClass(demand.statut)"
             >
-              <span *ngIf="demand.statut === StatutDemandeEnum.EN_ATTENTE" class="badge-icon">⏳</span>
-              <span *ngIf="demand.statut === StatutDemandeEnum.ACCEPTER" class="badge-icon">✅</span>
-              <span *ngIf="demand.statut === StatutDemandeEnum.REJETEE" class="badge-icon">❌</span>
+              <ng-container [ngSwitch]="demand.statut">
+                <span *ngSwitchCase="StatutDemandeEnum.EN_ATTENTE" class="badge-icon">⏳</span>
+                <span *ngSwitchCase="StatutDemandeEnum.ACCEPTER" class="badge-icon">✅</span>
+                <span *ngSwitchCase="StatutDemandeEnum.REJETEE" class="badge-icon">❌</span>
+              </ng-container>
               {{ getStatutLabel(demand.statut) }}
             </span>
           </td>
@@ -88,14 +90,18 @@
     </div>
     <div class="pagination-buttons">
       <button 
-        [disabled]="demandesResult.pagination.page === 1"
+        [disabled]="isPreviousDisabled()"
+        [class.disabled]="isPreviousDisabled()"
+        [class.active]="!isPreviousDisabled()"
         (click)="onPageChange(1)"
         class="btn btn-pagination"
       >
         ⏮ Première
       </button>
       <button 
-        [disabled]="demandesResult.pagination.page === 1"
+        [disabled]="isPreviousDisabled()"
+        [class.disabled]="isPreviousDisabled()"
+        [class.active]="!isPreviousDisabled()"
         (click)="onPageChange(demandesResult.pagination.page - 1)"
         class="btn btn-pagination"
       >
@@ -106,7 +112,8 @@
         <button 
           *ngFor="let page of getPageNumbers()"
           (click)="onPageChange(page)"
-          [class.active]="page === demandesResult.pagination.page"
+          [class.active]="isPageActive(page)"
+          [class.inactive]="!isPageActive(page)"
           class="page-btn"
         >
           {{ page }}
@@ -114,14 +121,18 @@
       </div>
 
       <button 
-        [disabled]="demandesResult.pagination.page === demandesResult.pagination.totalPages"
+        [disabled]="isNextDisabled()"
+        [class.disabled]="isNextDisabled()"
+        [class.active]="!isNextDisabled()"
         (click)="onPageChange(demandesResult.pagination.page + 1)"
         class="btn btn-pagination"
       >
         Suivante ▶
       </button>
       <button 
-        [disabled]="demandesResult.pagination.page === demandesResult.pagination.totalPages"
+        [disabled]="isNextDisabled()"
+        [class.disabled]="isNextDisabled()"
+        [class.active]="!isNextDisabled()"
         (click)="onPageChange(demandesResult.pagination.totalPages)"
         class="btn btn-pagination"
       >

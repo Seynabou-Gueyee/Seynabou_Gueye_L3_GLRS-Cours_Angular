@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { PRIVATE_ROUTES } from './features/private/private.routes';
 import { PUBLIC_ROUTES } from './features/public/public.routes';
+import { isConnectGuard } from './core/guards/is-connect.guard';
+import { isConnectChildGuard } from './core/guards/is-connect-child.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'auth', pathMatch: 'full' },
+  { path: '', redirectTo: 'public/auth', pathMatch: 'full' },
   
   // Public Routes
   {
@@ -14,6 +16,8 @@ export const routes: Routes = [
   // Private Routes
   {
     path: 'private',
+    canActivate: [isConnectGuard],
+    canActivateChild: [isConnectChildGuard],
     children: PRIVATE_ROUTES
   },
   
@@ -25,5 +29,5 @@ export const routes: Routes = [
   { path: 'mes-rv', redirectTo: 'private/mes-rv' },
   { path: 'ordonnance', redirectTo: 'private/ordonnance' },
   
-  { path: '**', redirectTo: 'auth' }
+  { path: '**', redirectTo: 'public/auth' }
 ];

@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, JsonPipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UserLoginRequest } from '../../../core/models/user.model';
+import { SecurityService } from '../../../core/services/security.service';
 
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, JsonPipe],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'
 })
@@ -15,10 +17,18 @@ export class AuthComponent {
   signupForm!: FormGroup;
   isLoginMode = true;
   errorMessage = '';
+  nom = '';
+
+  // User login object
+  userLogin: UserLoginRequest = {
+    email: '',
+    password: ''
+  };
 
   constructor(
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private securityService: SecurityService
   ) {
     this.initLoginForm();
     this.initSignupForm();
@@ -46,13 +56,23 @@ export class AuthComponent {
   }
 
   onLogin(): void {
-    if (this.loginForm.valid) {
-      const { email, password } = this.loginForm.value;
-      // Simulated authentication
-      if (email && password) {
-        this.router.navigate(['/dashboard']);
+    if(this.loginForm.valid){
+      // Récupérer les valeurs du formulaire
+      const loginData: UserLoginRequest = {
+        email: this.loginForm.value.email,
+        password: this.loginForm.value.password
+      };
+      console.log('Login data:', loginData);
+      const loginResult = this.securityService.login(loginData);
+      console.log('Login result:', loginResult);
+      console.log('Is authenticated:', this.securityService.isAuthenticated());
+      if(loginResult!=null){
+        setTimeout(() => {
+          this.router.navigate(['/private/dashboard']);
+        }, 100);
       } else {
-        this.errorMessage = 'Email ou mot de passe invalide';
+        this.errorMessage = 'Email ou mot de passe incorrect';
+        console.log('Login failed');
       }
     }
   }
@@ -67,5 +87,9 @@ export class AuthComponent {
       // Simulated registration
       this.router.navigate(['/dashboard']);
     }
+  }
+
+  onInput(event: any): void {
+    this.nom = event.target.value;
   }
 }
