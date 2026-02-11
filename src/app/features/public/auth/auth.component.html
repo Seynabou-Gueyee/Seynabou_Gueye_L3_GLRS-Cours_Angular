@@ -11,40 +11,49 @@
     </div>
 
     <!-- Login Form -->
-    <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+    <form *ngIf="isLoginMode" #formCtrl="ngForm" (ngSubmit)="onLogin(formCtrl)" class="auth-form">
       <div class="form-group">
         <label for="email">Email</label>
         <input
           id="email"
-          type="email"
-          formControlName="email"
+          name="email"
+          placeholder="Email ou nom d'utilisateur"
           required
-          placeholder="Votre email"
+          #loginCtrl="ngModel"
+          [(ngModel)]="userLogin.email"
+          [ngClass]="{'is-invalid': isFieldInvalid('email', formCtrl), 'is-valid': !isFieldInvalid('email', formCtrl)}"
           class="form-input"
         />
-        <small *ngIf="loginForm.get('email')?.hasError('required')" class="error-text">
-          L'email est requis
-        </small>
-        <small *ngIf="loginForm.get('email')?.hasError('email')" class="error-text">
-          Email invalide
-        </small>
+        @if(isFieldInvalid('email', formCtrl)) {
+          <div class="text-danger small mt-1">Le login est requis.</div>
+        }
       </div>
 
       <div class="form-group">
         <label for="password">Mot de passe</label>
         <input
           id="password"
+          name="password"
           type="password"
-          formControlName="password"
-          placeholder="Votre mot de passe"
-          class="form-input"
+          #passwordCrI="ngModel"
+          [(ngModel)]="userLogin.password"
+          required
+          minlength="6"
+          placeholder="Mot de passe"
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('password', formCtrl)"
         />
-        <small *ngIf="loginForm.get('password')?.hasError('required')" class="error-text">
-          Le mot de passe est requis
-        </small>
+        @if(isFieldInvalid('password', formCtrl)) {
+          @if(passwordCrI.errors?.['required']) {
+            <div class="text-danger small mt-1">Le mot de passe est requis.</div>
+          }
+          @if(passwordCrI.errors?.['minlength']) {
+            <div class="text-danger small mt-1">Le mot de passe doit contenir au moins 6 caractères.</div>
+          }
+        }
       </div>
 
-      <button type="submit" [disabled]="!loginForm.valid" class="btn btn-primary">
+      <button type="submit" [disabled]="formCtrl.invalid" class="btn btn-primary text-white">
         Se connecter
       </button>
     </form>

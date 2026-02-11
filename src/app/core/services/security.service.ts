@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { UserModel, UserLoginRequest, UserLoginResponse } from '../models/user.model';
-import { MOCK_USERS } from '@mocks';
+import { AUTH_USERS_MOCK } from '@mocks';
 
 @Injectable({
   providedIn: 'root'
@@ -12,13 +12,19 @@ export class SecurityService {
   constructor() { }
 
   login(userLoginRequest: UserLoginRequest): UserLoginResponse | null {
-    const users = [...MOCK_USERS];
+    const users = [...AUTH_USERS_MOCK];
     const user = users.find(u => u.email === userLoginRequest.email && u.password === userLoginRequest.password);
     
     if(user!==undefined){
       let userLoginResponse: UserLoginResponse = {
         token: 'fake-jwt-token',
-        user: user
+        user: {
+          id: parseInt(user.id),
+          email: user.email,
+          password: user.password,
+          role: user.role as any,
+          fullName: `${user.prenom} ${user.nom}`
+        }
       };
       this.saveLocalStorage(userLoginResponse);
       return userLoginResponse;

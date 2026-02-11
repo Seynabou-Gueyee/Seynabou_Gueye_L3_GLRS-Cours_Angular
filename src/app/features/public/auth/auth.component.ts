@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { CommonModule, JsonPipe } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UserLoginRequest } from '../../../core/models/user.model';
 import { SecurityService } from '../../../core/services/security.service';
@@ -8,7 +8,7 @@ import { SecurityService } from '../../../core/services/security.service';
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, JsonPipe],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'
 })
@@ -55,25 +55,19 @@ export class AuthComponent {
     this.errorMessage = '';
   }
 
-  onLogin(): void {
-    if(this.loginForm.valid){
-      // Récupérer les valeurs du formulaire
-      const loginData: UserLoginRequest = {
-        email: this.loginForm.value.email,
-        password: this.loginForm.value.password
-      };
-      console.log('Login data:', loginData);
-      const loginResult = this.securityService.login(loginData);
-      console.log('Login result:', loginResult);
-      console.log('Is authenticated:', this.securityService.isAuthenticated());
-      if(loginResult!=null){
-        setTimeout(() => {
-          this.router.navigate(['/private/dashboard']);
-        }, 100);
-      } else {
-        this.errorMessage = 'Email ou mot de passe incorrect';
-        console.log('Login failed');
-      }
+  onLogin(formCtrl: NgForm): void {
+    if(formCtrl.invalid){
+      this.errorMessage = 'Veuillez remplir correctement le formulaire.';
+      return;
+    }
+
+    const loginResult = this.securityService.login(this.userLogin);
+    if(loginResult!=null){
+      this.errorMessage = '';
+      this.router.navigate(['/private/dashboard']);
+    } else {
+      this.errorMessage = 'Email ou mot de passe incorrect.';
+      console.log('Login failed');
     }
   }
 
@@ -91,5 +85,10 @@ export class AuthComponent {
 
   onInput(event: any): void {
     this.nom = event.target.value;
+  }
+
+  isFieldInvalid(fieldName: string, formCtrl: NgForm): boolean {
+    const fieldCtrl = formCtrl?.controls[fieldName];
+    return !!(fieldCtrl && fieldCtrl.invalid && (fieldCtrl.dirty || fieldCtrl.touched));
   }
 }

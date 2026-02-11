@@ -1,0 +1,171 @@
+<div class="patient-container">
+  <div class="page-header glass">
+    <h1>👤 Créer un Nouveau Patient</h1>
+  </div>
+
+  <div class="patient-content">
+    <div class="patient-form-section">
+      @if(messageSucces) {
+        <div class="alert alert-success">{{ messageSucces }}</div>
+      }
+      <form id="patientForm" [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="patient-form">
+        <div class="form-group">
+          <label for="numero">
+            <span class="icon">#</span>
+            Numéro Patient
+          </label>
+          <input
+            id="numero"
+            type="text"
+            formControlName="numero"
+            placeholder="PAT-001"
+            class="form-input"
+            [ngClass]="{ 'is-invalid': f['numero']?.errors, 'is-valid': f['numero']?.valid }"
+          />
+          @if(isFieldInvalid('numero')) {
+            @if (f['numero'].errors?.['required']) {
+              <div class="text-danger small mt-1">Le numéro patient est requis.</div>
+            }
+            @if (f['numero'].errors?.['minlength']) {
+              <div class="text-danger small mt-1">Le numéro patient est requis.</div>
+            }
+          }
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nom">
+              <span class="icon">👤</span>
+              Nom
+            </label>
+            <input
+              id="nom"
+              type="text"
+              formControlName="nom"
+              placeholder="Dupont"
+              class="form-input"
+              [ngClass]="{ 'is-invalid': f['nom']?.errors, 'is-valid': f['nom']?.valid }"
+            />
+            @if(isFieldInvalid('nom')) {
+              @if (f['nom'].errors?.['required']) {
+                <div class="text-danger small mt-1">Le nom est requis.</div>
+              }
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">
+              <span class="icon">👤</span>
+              Prénom
+            </label>
+            <input
+              id="prenom"
+              type="text"
+              formControlName="prenom"
+              placeholder="Jean"
+              class="form-input"
+              [ngClass]="{ 'is-invalid': f['prenom']?.errors, 'is-valid': f['prenom']?.valid }"
+            />
+            @if(isFieldInvalid('prenom')) {
+              @if (f['prenom'].errors?.['required']) {
+                <div class="text-danger small mt-1">Le prénom est requis.</div>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telephone">
+              <span class="icon">📞</span>
+              Téléphone
+            </label>
+            <input
+              id="telephone"
+              type="tel"
+              formControlName="telephone"
+              placeholder="+221 77 123 45 67"
+              class="form-input"
+              [ngClass]="{ 'is-invalid': f['telephone']?.errors, 'is-valid': f['telephone']?.valid }"
+            />
+            @if(isFieldInvalid('telephone')) {
+              @if (f['telephone'].errors?.['required']) {
+                <div class="text-danger small mt-1">Le numéro de téléphone est requis.</div>
+              }
+              @if (f['telephone'].errors?.['pattern']) {
+                <div class="text-danger small mt-1">Le numéro de téléphone est invalide.</div>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">
+            <span class="icon">📍</span>
+            Adresse
+          </label>
+          <textarea
+            id="adresse"
+            formControlName="adresse"
+            placeholder="Rue, Code postal, Ville"
+            rows="3"
+            class="form-input"
+            [ngClass]="{ 'is-invalid': f['adresse']?.errors, 'is-valid': f['adresse']?.valid }"
+          ></textarea>
+          @if(isFieldInvalid('adresse')) {
+            @if (f['adresse'].errors?.['required']) {
+              <div class="text-danger small mt-1">L'adresse est requise.</div>
+            }
+            @if (f['adresse'].errors?.['minlength']) {
+              <div class="text-danger small mt-1">L'adresse doit contenir au moins 10 caractères.</div>
+            }
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="antecedents">
+            <span class="icon">📋</span>
+            Antécédents Médicaux
+          </label>
+          <textarea
+            id="antecedents"
+            formControlName="antecedents"
+            placeholder="Décrivez vos antécédents médicaux, allergies, maladies chroniques..."
+            rows="5"
+            class="form-input"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-cancel">
+            ❌ Annuler
+          </button>
+          <button type="submit" [disabled]="patientForm.invalid" class="btn btn-primary bi bi-check-circle">
+            Créer Patient
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="info-panel glass">
+      <div class="info-header">
+        <h2>ℹ️ Informations</h2>
+      </div>
+      <p class="info-text">Veuillez remplir tous les champs avec les informations correctes du patient.</p>
+      
+      <div class="required-fields">
+        <h3>Champs requis:</h3>
+        <ul>
+          <li><span class="checkmark">✓</span> Numéro Patient</li>
+          <li><span class="checkmark">✓</span> Nom</li>
+          <li><span class="checkmark">✓</span> Prénom</li>
+          <li><span class="checkmark">✓</span> Téléphone</li>
+          <li><span class="checkmark">✓</span> Adresse</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
