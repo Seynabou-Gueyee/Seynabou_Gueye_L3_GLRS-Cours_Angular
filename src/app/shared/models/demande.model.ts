@@ -40,3 +40,18 @@ export class DemandeDTO {
     public specialite: SpecialiteEnum
   ) {}
 }
+export interface DemandRVFilterMode {
+  statut?: string;
+  specialite?: string;
+  page?: number;
+  size?: number;
+}
+
+export interface DemandListeResponse {
+  data: any[];
+  totalPages: number;
+  currentPage: number;
+  totalItems: number;
+  pages: number[];
+  size: number;
+}

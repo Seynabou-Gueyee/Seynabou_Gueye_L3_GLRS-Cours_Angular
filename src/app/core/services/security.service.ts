@@ -35,7 +35,8 @@ export class SecurityService {
 
   private saveLocalStorage(userLoginResponse: UserLoginResponse): void {
     localStorage.setItem(this.TOKEN_KEY, userLoginResponse.token);
-    localStorage.setItem(this.USER_KEY, JSON.stringify(userLoginResponse.user));
+    const safeUser = { ...userLoginResponse.user, password: undefined };
+    localStorage.setItem(this.USER_KEY, JSON.stringify(safeUser));
   }
 
   getCurrentUser(): UserLoginResponse | null {

@@ -1,4 +1,4 @@
-import { Injectable, OnInit, OnDestroy } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { DemandeModel, DemandeFiltreModel, DemandesPaginatedModel, PaginationModel } from '../../../shared/models';
 import { MOCK_DEMANDES } from '../../../mock/demande.mock';
 
@@ -13,18 +13,10 @@ export interface DemandeResponse extends DemandesPaginatedModel {
 @Injectable({
   providedIn: 'root'
 })
-export class DemandeService implements OnInit, OnDestroy {
+export class DemandeService {
   private demandes: DemandeModel[] = MOCK_DEMANDES;
 
   constructor() { }
-
-  ngOnInit(): void {
-    // Initialisation du service si nécessaire
-  }
-
-  ngOnDestroy(): void {
-    // Nettoyage du service si nécessaire
-  }
 
   /**
    * Récupère toutes les demandes avec filtrage et pagination

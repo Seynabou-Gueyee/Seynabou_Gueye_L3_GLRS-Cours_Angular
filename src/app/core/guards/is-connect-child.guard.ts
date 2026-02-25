@@ -6,7 +6,7 @@ export const isConnectChildGuard: CanActivateChildFn = (route, state) => {
   let securityService: SecurityService = inject(SecurityService);
   let router = inject(Router);
   if(!securityService.isAuthenticated()) {
-    router.navigate(['/public/login']);
+    router.navigate(['/public/auth']);
     return false;
   }
   

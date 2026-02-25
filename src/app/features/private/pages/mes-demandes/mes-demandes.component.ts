@@ -1,8 +1,8 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DemandeService } from '../../services/demande.service';
-import { DemandeModel, DemandeFiltreModel, StatutDemandeEnum, SpecialiteEnum, DemandesPaginatedModel } from '../../../../shared/models';
+import { DemandesMockService } from '../../../../shared/services/demandes.mock.services';
+import { DemandListeResponse, DemandRVFilterMode, StatutDemandeEnum, SpecialiteEnum, DemandeModel } from '../../../../shared/models';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -11,7 +11,8 @@ import { takeUntil } from 'rxjs/operators';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './mes-demandes.component.html',
-  styleUrl: './mes-demandes.component.css'
+  styleUrl: './mes-demandes.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MesDemandesComponent implements OnInit, OnDestroy {
   // Enums pour le template
@@ -27,14 +28,13 @@ export class MesDemandesComponent implements OnInit, OnDestroy {
   pageSize = 5;
 
   // Data
-  demandesResult: DemandesPaginatedModel = {
+  demandesResult: DemandListeResponse = {
     data: [],
-    pagination: {
-      page: 1,
-      pageSize: 5,
-      total: 0,
-      totalPages: 0
-    }
+    totalPages: 0,
+    currentPage: 1,
+    totalItems: 0,
+    pages: [],
+    size: 5
   };
 
   // Loading state
@@ -43,7 +43,7 @@ export class MesDemandesComponent implements OnInit, OnDestroy {
   // Cleanup
   private destroy$ = new Subject<void>();
 
-  constructor(private demandeService: DemandeService) { }
+  constructor(private demandeService: DemandesMockService) { }
 
   ngOnInit(): void {
     this.loadDemandes();
@@ -56,21 +56,24 @@ export class MesDemandesComponent implements OnInit, OnDestroy {
 
   loadDemandes(): void {
     this.isLoading = true;
-    const filtre: DemandeFiltreModel = {
-      statut: this.filterStatus ? (this.filterStatus as StatutDemandeEnum) : undefined,
-      specialite: this.filterSpecialite ? (this.filterSpecialite as SpecialiteEnum) : undefined,
+    const filtre: DemandRVFilterMode = {
+      statut: this.filterStatus || '',
+      specialite: this.filterSpecialite || '',
       page: this.currentPage,
-      pageSize: this.pageSize
+      size: this.pageSize
     };
     
-    this.demandeService.getDemandes(filtre)
-      .then(response => {
-        this.demandesResult = response;
-        this.isLoading = false;
-      })
-      .catch(error => {
-        console.error('Erreur lors du chargement des demandes:', error);
-        this.isLoading = false;
+    this.demandeService.getDemandespRV(filtre)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          this.demandesResult = response;
+          this.isLoading = false;
+        },
+        error: (error) => {
+          console.error('Erreur lors du chargement des demandes:', error);
+          this.isLoading = false;
+        }
       });
   }
 
@@ -107,33 +110,27 @@ export class MesDemandesComponent implements OnInit, OnDestroy {
   }
 
   getPageNumbers(): number[] {
-    const totalPages = this.demandesResult.pagination.totalPages;
-    const maxPages = 5;
-    const pages: number[] = [];
-    for (let i = 1; i <= Math.min(totalPages, maxPages); i++) {
-      pages.push(i);
-    }
-    return pages;
+    return this.demandesResult.pages;
   }
 
   /**
    * Vérifie si une page est active
    */
   isPageActive(page: number): boolean {
-    return page === this.demandesResult.pagination.page;
+    return page === this.demandesResult.currentPage;
   }
 
   /**
    * Vérifie si le bouton précédent est désactivé
    */
   isPreviousDisabled(): boolean {
-    return this.demandesResult.pagination.page === 1;
+    return this.demandesResult.currentPage === 1;
   }
 
   /**
    * Vérifie si le bouton suivant est désactivé
    */
   isNextDisabled(): boolean {
-    return this.demandesResult.pagination.page === this.demandesResult.pagination.totalPages;
+    return this.demandesResult.currentPage === this.demandesResult.totalPages;
   }
 }

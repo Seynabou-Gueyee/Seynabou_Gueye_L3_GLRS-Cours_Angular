@@ -1,22 +1,4 @@
-export interface Patient {
-  numero: string;
-  nom: string;
-  prenom: string;
-  adresse: string;
-  telephone: string;
-  antecedents?: string;
-}
-
-export interface PatientRequestModel {
-  numero: string;
-  nom: string;
-  prenom: string;
-  telephone: string;
-  adresse: string;
-  antecedents: string;
-}
-
-export interface PatientFullModel {
+export interface PatientModel {
   id: number;
   numero: string;
   nom: string;
@@ -25,5 +7,7 @@ export interface PatientFullModel {
   adresse: string;
   antecedents: string;
 }
+
+export type PatientRequest = Omit<PatientModel, 'id'>;
 
 

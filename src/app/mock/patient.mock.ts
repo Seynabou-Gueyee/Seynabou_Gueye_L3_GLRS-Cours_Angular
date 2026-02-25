@@ -1,6 +1,6 @@
-import { PatientFullModel } from '../shared/models/patient.model';
+import { PatientModel } from '../shared/models/patient.model';
 
-export const MOCK_PATIENTS: PatientFullModel[] = [
+export const MOCK_PATIENTS: PatientModel[] = [
   {
     id: 1,
     numero: "P001",

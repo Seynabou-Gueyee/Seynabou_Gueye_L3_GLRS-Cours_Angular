@@ -1,10 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { PatientRequestModel } from '../../../shared/models/patient.model';
+import { PatientRequest } from '../../../shared/models/patient.model';
 import { PatientService } from '../services/patient.service';
-
-type PatientRequest = PatientRequestModel;
 
 @Component({
   selector: 'app-patient',

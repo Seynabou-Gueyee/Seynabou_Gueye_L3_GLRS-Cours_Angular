@@ -11,16 +11,18 @@ export interface UserModel {
   email: string;
   password: string;
   role: UserRole;
-  fullName?: string;
+  fullName: string;
 }
+
+/**
+ * Request model for user creation/update
+ */
+export type UserRequest = Omit<UserModel, 'id'>;
 
 /**
  * Request model for user login
  */
-export interface UserLoginRequest {
-  email: string;
-  password: string;
-}
+export type UserLoginRequest = Pick<UserModel, 'email' | 'password'>;
 
 /**
  * Response model for user login

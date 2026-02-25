@@ -1,28 +1,28 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { PatientFullModel, PatientRequestModel } from '../../../shared/models/patient.model';
+import { PatientModel, PatientRequest } from '../../../shared/models/patient.model';
 import { MOCK_PATIENTS } from '../../../mock/patient.mock';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PatientService {
-  private patientsSubject = new BehaviorSubject<PatientFullModel[]>(MOCK_PATIENTS);
-  public patients$: Observable<PatientFullModel[]> = this.patientsSubject.asObservable();
+  private patientsSubject = new BehaviorSubject<PatientModel[]>(MOCK_PATIENTS);
+  public patients$: Observable<PatientModel[]> = this.patientsSubject.asObservable();
 
   constructor() {}
 
   /**
    * Get all patients
    */
-  getPatients(): Observable<PatientFullModel[]> {
+  getPatients(): Observable<PatientModel[]> {
     return this.patients$;
   }
 
   /**
    * Get patient by id
    */
-  getPatientById(id: number): Observable<PatientFullModel | undefined> {
+  getPatientById(id: number): Observable<PatientModel | undefined> {
     return new Observable(observer => {
       const patients = this.patientsSubject.value;
       const patient = patients.find(p => p.id === id);
@@ -34,12 +34,12 @@ export class PatientService {
   /**
    * Create a new patient
    */
-  createPatient(patientData: PatientRequestModel): Observable<PatientFullModel> {
+  createPatient(patientData: PatientRequest): Observable<PatientModel> {
     return new Observable(observer => {
       try {
         const patients = this.patientsSubject.value;
         const newId = Math.max(...patients.map(p => p.id), 0) + 1;
-        const newPatient: PatientFullModel = {
+        const newPatient: PatientModel = {
           id: newId,
           ...patientData
         };
@@ -56,13 +56,13 @@ export class PatientService {
   /**
    * Update an existing patient
    */
-  updatePatient(id: number, patientData: PatientRequestModel): Observable<PatientFullModel | undefined> {
+  updatePatient(id: number, patientData: PatientRequest): Observable<PatientModel | undefined> {
     return new Observable(observer => {
       try {
         const patients = this.patientsSubject.value;
         const index = patients.findIndex(p => p.id === id);
         if (index !== -1) {
-          const updatedPatient: PatientFullModel = {
+          const updatedPatient: PatientModel = {
             id,
             ...patientData
           };

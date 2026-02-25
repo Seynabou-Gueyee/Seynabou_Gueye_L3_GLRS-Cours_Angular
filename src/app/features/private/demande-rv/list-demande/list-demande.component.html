@@ -1,0 +1,79 @@
+<div class="list-demande-container">
+  <h1>Liste des Demandes RV</h1>
+  
+  <div class="filters" *ngIf="!isLoading">
+    <div class="form-group">
+      <label for="specialite">Spécialité:</label>
+      <input 
+        type="text" 
+        id="specialite" 
+        [(ngModel)]="filter.specialite"
+        (change)="onFilterStatusAndSpecialiteChange()"
+        class="form-control"
+        placeholder="Filtrer par spécialité"
+      />
+    </div>
+    
+    <div class="form-group">
+      <label for="statut">Statut:</label>
+      <input 
+        type="text" 
+        id="statut" 
+        [(ngModel)]="filter.statut"
+        (change)="onFilterStatusAndSpecialiteChange()"
+        class="form-control"
+        placeholder="Filtrer par statut"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Chargement des demandes...</p>
+  </div>
+
+  <div *ngIf="!isLoading && demandeResponse.data.length > 0" class="demande-list">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Docteur</th>
+          <th>Spécialité</th>
+          <th>Statut</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let demande of demandeResponse.data; trackBy: trackByFn">
+          <td>{{ demande.id }}</td>
+          <td>{{ demande.date }}</td>
+          <td>{{ demande.type }}</td>
+          <td>{{ demande.doctor }}</td>
+          <td>{{ demande.specialite }}</td>
+          <td>{{ demande.statut }}</td>
+          <td>
+            <button class="btn btn-sm btn-info">Voir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!isLoading && demandeResponse.data.length === 0" class="no-data">
+    <p>Aucune demande trouvée</p>
+  </div>
+
+  <div *ngIf="!isLoading && demandeResponse.pages.length > 1" class="pagination">
+    <nav>
+      <ul class="pagination-list">
+        <li *ngFor="let page of demandeResponse.pages" 
+            [class.active]="page === demandeResponse.currentPage">
+          <button (click)="filter.page = page; onFilterStatusAndSpecialiteChange()">
+            {{ page }}
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
